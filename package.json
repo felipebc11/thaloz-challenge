@@ -8,11 +8,13 @@
     "test": "npx jest --watchAll tests"
   },
   "dependencies": {
+    "@apollo/server": "^5.0.0",
     "axios": "^1.10.0",
     "csv-parse": "^5.6.0",
     "csv-parser": "^3.2.0",
     "csv-stringify": "^6.5.2",
-    "csv-writer": "^1.6.0"
+    "csv-writer": "^1.6.0",
+    "graphql": "^16.11.0"
   },
   "devDependencies": {
     "@babel/preset-typescript": "^7.27.1",
