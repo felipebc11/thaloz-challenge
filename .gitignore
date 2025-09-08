@@ -1,0 +1,8 @@
+# Ignore dependencies and build files
+node_modules
+dist
+.vscode
+# macOS
+*.DS_Store
+# Environment variables
+.env
