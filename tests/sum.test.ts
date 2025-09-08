@@ -45,6 +45,34 @@ describe("getUser", () => {
       age: 26,
     });
   });
+
+  test("Test performance", async () => {
+    const validId = "2";
+    const start = performance.now();
+    const response: any = await graphServer.executeOperation({
+      query: `query GetUser($getUserId: ID!) {
+                getUser(id: $getUserId) {
+                  age
+                  email
+                  id
+                  name
+                }
+              }
+`,
+      variables: { getUserId: validId },
+    });
+    const userFound = response.body.singleResult.data.getUser;
+
+    const elapsed = performance.now() - start;
+
+    expect(elapsed).toBeLessThanOrEqual(100);
+    expect(userFound).toEqual({
+      id: "2",
+      name: "Felipe Bastos",
+      email: "felipeEmail@email.com",
+      age: 26,
+    });
+  });
 });
 
 describe("listUsers", () => {
@@ -64,6 +92,27 @@ describe("listUsers", () => {
 
     const users = response.body.singleResult.data.listUsers;
 
+    expect(users).toEqual(database);
+  });
+
+  test("Test performance", async () => {
+    const start = performance.now();
+    const response: any = await graphServer.executeOperation({
+      query: `query ListUsers {
+                listUsers {
+                  id
+                  name
+                  email
+                  age
+                }
+              }
+`,
+      variables: {},
+    });
+    const users = response.body.singleResult.data.listUsers;
+    const elapsed = performance.now() - start;
+
+    expect(elapsed).toBeLessThanOrEqual(100);
     expect(users).toEqual(database);
   });
 });
